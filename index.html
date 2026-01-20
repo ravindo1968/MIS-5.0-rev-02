@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maritime Intelligence System 5.0 (MIS 5.0) | Future of Maritime</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #0A2647;
+            --ocean: #144272;
+            --cyan: #205295;
+            --light: #2C74B3;
+            --white: #ffffff;
+            --gold: #FFD700;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--ocean) 100%);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        .wave-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .wave {
+            position: absolute;
+            width: 200%;
+            height: 200px;
+            background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+            animation: wave 8s linear infinite;
+        }
+
+        .wave:nth-child(2) {
+            top: 100px;
+            animation-delay: -2s;
+        }
+
+        .wave:nth-child(3) {
+            top: 200px;
+            animation-delay: -4s;
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        nav {
+            background: rgba(10, 38, 71, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            background: var(--light);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--white), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--light), var(--cyan));
+            color: var(--white);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(44, 116, 179, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(44, 116, 179, 0.6);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        section {
+            margin-bottom: 5rem;
+        }
+
+        h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--gold);
+            margin: 1rem auto;
+        }
+
+        .ecosystem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(44, 116, 179, 0.5);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .hel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .hel-item {
+            background: linear-gradient(135deg, var(--ocean), var(--cyan));
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid var(--light);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .hel-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .hel-item h4 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .module-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .module-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .module-card h4 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .module-card .module-desc {
+            margin: 1rem 0;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .module-content {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border-left: 3px solid var(--cyan);
+        }
+
+        .module-content h5 {
+            color: var(--gold);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .module-content ul {
+            margin-left: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .module-content ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .module-card button {
+            margin-top: 1.5rem;
+            background: var(--light);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .module-card button:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        .quiz-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        #question {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--light);
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .option:hover {
+            background: var(--light);
+            transform: translateX(10px);
+        }
+
+        .gamification {
+            text-align: center;
+            background: linear-gradient(135deg, var(--ocean), var(--cyan));
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .stat:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .ref-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .ref-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--gold);
+            transition: all 0.3s;
+        }
+
+        .ref-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateX(5px);
+        }
+
+        .ref-card h4 {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .ref-card a {
+            color: #FFD700;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .ref-card a:hover {
+            color: #FFF;
+            text-decoration: underline;
+        }
+
+        footer {
+            background: var(--navy);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 3px solid var(--gold);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            display: block;
+            margin: 0.5rem 0;
+            opacity: 0.8;
+            transition: all 0.3s;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+            color: var(--gold);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, var(--ocean), var(--navy));
+            margin: 5% auto;
+            padding: 3rem;
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            color: var(--gold);
+            position: absolute;
+            right: 1.5rem;
+            top: 1.5rem;
+            font-size: 2.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+            line-height: 1;
+        }
+
+        .close:hover {
+            transform: rotate(90deg);
+            color: var(--white);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wave-bg">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">Tentang MIS 5.0</a></li>
+            <li><a href="#ecosystem">Ekosistem</a></li>
+            <li><a href="#hel">HEL Framework</a></li>
+            <li><a href="#modules">Learning</a></li>
+            <li><a href="#feedback">Feedback & FAQ</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+            <li><a href="#references">Referensi</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>⚓ Maritime Intelligence System 5.0 (MIS 5.0)</h1>
+            <p>Transformasi Maritim Indonesia Menuju Era Human-AI Integration</p>
+            <button class="btn-primary" onclick="scrollToSection('about')">Jelajahi Sistem</button>
+        </div>
+    </section>
+
+    <section id="about" class="container">
+        <h2>🌊 Tentang MIS 5.0</h2>
+        <div style="max-width: 900px; margin: 0 auto; text-align: left; font-size: 1.1rem; line-height: 1.9;">
+            <p style="margin-bottom: 1.5rem; text-align: center; font-size: 1.3rem;">
+                <strong>Maritime Intelligence System 5.0 (MIS 5.0)</strong> adalah blueprint transformasi maritim Indonesia yang mengintegrasikan teknologi AI, IoT, dan sistem cerdas dengan pendekatan <strong>Human-Centered</strong>.
+            </p>
+            
+            <div style="background: rgba(255, 255, 255, 0.08); padding: 2rem; border-radius: 15px; margin: 2rem 0; border-left: 4px solid var(--gold);">
+                <h3 style="color: var(--gold); margin-bottom: 1rem;">🎯 Visi MIS 5.0</h3>
+                <p style="margin-bottom: 1rem;">Menjadikan Indonesia sebagai pusat inovasi maritim cerdas berbasis pengalaman manusia dan kecerdasan buatan yang terintegrasi, menciptakan ekosistem maritim yang sustainable, efficient, dan human-centric.</p>
+            </div>
+
+            <div style="background: rgba(255, 255, 255, 0.08); padding: 2rem; border-radius: 15px; margin: 2rem 0; border-left: 4px solid var(--gold);">
+                <h3 style="color: var(--gold); margin-bottom: 1rem;">🚀 Misi MIS 5.0</h3>
+                <ul style="margin-left: 1.5rem; line-height: 2;">
+                    <li>Mengintegrasikan teknologi AI dan IoT dalam operasional pelabuhan dan kapal Indonesia</li>
+                    <li>Meningkatkan kompetensi SDM maritim melalui sistem pembelajaran holistik (HEL Framework)</li>
+                    <li>Membangun smart port dan smart ship infrastructure di seluruh nusantara</li>
+                    <li>Menciptakan standar nasional maritime intelligence yang dapat diadopsi regional ASEAN</li>
+                    <li>Mewujudkan kolaborasi harmonis antara manusia dan teknologi AI dalam ekosistem maritim</li>
+                </ul>
+            </div>
+
+            <div style="background: rgba(255, 255, 255, 0.08); padding: 2rem; border-radius: 15px; margin: 2rem 0; border-left: 4px solid var(--gold);">
+                <h3 style="color: var(--gold); margin-bottom: 1rem;">💡 Filosofi Human-Centered Technology</h3>
+                <p style="margin-bottom: 1rem;">MIS 5.0 percaya bahwa masa depan maritim bukan tentang menggantikan manusia dengan mesin, melainkan tentang <strong>memberdayakan manusia</strong> dengan teknologi yang tepat. Teknologi AI, IoT, dan automation adalah tools untuk meningkatkan kapabilitas manusia, bukan substitusinya.</p>
+                <p>Setiap sistem yang kami kembangkan menempatkan pengalaman pengguna (seafarer, port operator, maritime professional) sebagai pusat desain, memastikan teknologi melayani kebutuhan manusia, bukan sebaliknya.</p>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem; padding: 2rem; background: linear-gradient(135deg, var(--ocean), var(--cyan)); border-radius: 15px;">
+                <h3 style="color: var(--gold); margin-bottom: 1rem;">📊 Target MIS 5.0 untuk Indonesia</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                    <div>
+                        <div style="font-size: 2.5rem; font-weight: bold; color: var(--gold);">246</div>
+                        <div>Pelabuhan Terdigitalisasi</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2.5rem; font-weight: bold; color: var(--gold);">100%</div>
+                        <div>AI-Powered Logistics</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2.5rem; font-weight: bold; color: var(--gold);">50%</div>
+                        <div>Pengurangan Emisi (2030)</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2.5rem; font-weight: bold; color: var(--gold);">10K+</div>
+                        <div>SDM Maritim Terlatih/Tahun</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ecosystem" class="container">
+        <h2>🌐 Maritime 5.0 Ecosystem</h2>
+        <div class="ecosystem-grid">
+            <div class="card" onclick="openModal('Smart Port', 'Pelabuhan pintar dengan sistem otomasi penuh menggunakan teknologi AI-powered logistics, real-time cargo tracking berbasis IoT sensors, automated crane systems dengan computer vision, blockchain untuk dokumentasi dan keamanan supply chain, predictive maintenance untuk equipment, digital twin technology untuk simulasi operasional, dan integrasi platform NLE (National Logistics Ecosystem) yang menghubungkan seluruh stakeholder pelabuhan.')">
+                <div class="card-icon">🏗️</div>
+                <h3>Smart Port</h3>
+                <p>Pelabuhan otomatis dengan AI logistics</p>
+            </div>
+            <div class="card" onclick="openModal('Smart Ship', 'Kapal cerdas dengan autonomous navigation system menggunakan AI, sensor fusion (radar, lidar, camera, AIS), predictive maintenance berbasis machine learning untuk mencegah breakdown, fuel optimization algorithms yang dapat menghemat 10-30% konsumsi BBM, AI decision support system untuk route planning optimal, real-time weather integration, collision avoidance system otomatis, remote monitoring & control dari darat, dan cyber security layer untuk proteksi dari hacking.')">
+                <div class="card-icon">🚢</div>
+                <h3>Smart Ship</h3>
+                <p>Kapal autonomous & prediktif</p>
+            </div>
+            <div class="card" onclick="openModal('AI Ocean', 'Monitoring laut menggunakan AI untuk analisis ekosistem laut real-time dengan underwater sensors dan satellite imagery, prediksi cuaca maritim dengan accuracy tinggi menggunakan machine learning models, deteksi polusi laut otomatis (oil spills, plastic waste) dengan computer vision, monitoring illegal fishing menggunakan AIS data analytics, manajemen sustainable fisheries dengan predictive modeling, ocean current mapping untuk optimasi navigasi kapal.')">
+                <div class="card-icon">🌊</div>
+                <h3>AI Ocean</h3>
+                <p>Monitoring laut berbasis kecerdasan buatan</p>
+            </div>
+            <div class="card" onclick="openModal('Human Operator', 'Operator maritim yang diberdayakan dengan AI assistant untuk decision making cepat dan akurat, Augmented Reality (AR) untuk maintenance guidance dan training interaktif, Virtual Reality (VR) simulators untuk pelatihan tanpa risiko, wearable devices untuk monitoring kesehatan dan keselamatan crew, voice-controlled systems untuk hands-free operation, real-time data dashboards dengan AI analytics, collaborative robots (cobots) untuk tugas berbahaya.')">
+                <div class="card-icon">👨‍✈️</div>
+                <h3>Human Operator</h3>
+                <p>Manusia sebagai pengendali sistem</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="hel" class="container">
+        <h2>🧠 HEL Framework</h2>
+        <p style="text-align: center; margin-bottom: 1rem; font-size: 1.3rem;">
+            <strong>Holistic Experience Learning</strong> - Pendekatan pembelajaran holistik untuk transformasi maritim
+        </p>
+        <p style="text-align: center; margin-bottom: 3rem; max-width: 900px; margin-left: auto; margin-right: auto; font-size: 1.1rem; line-height: 1.8;">
+            HEL Framework adalah metodologi pembelajaran yang dikembangkan khusus untuk MIS 5.0, mengintegrasikan <strong>4 Pilar Kompetensi Maritim</strong> (HEAD-HAND-HEART-HABIT) yang saling terkait dan memperkuat satu sama lain.
+        </p>
+        <div class="hel-grid">
+            <div class="hel-item">
+                <h4>🎓 HEAD</h4>
+                <p>Knowledge & Intelligence</p>
+                <small>Ilmu pengetahuan, pikiran, dan kecerdasan intelektual</small>
+            </div>
+            <div class="hel-item">
+                <h4>🔧 HAND</h4>
+                <p>Skills & Execution</p>
+                <small>Keterampilan teknis, praktis, dan eksekusi operasional</small>
+            </div>
+            <div class="hel-item">
+                <h4>❤️ HEART</h4>
+                <p>Attitude & Emotional Intelligence</p>
+                <small>Attitude, perasaan, empati, dan nurturing spirit</small>
+            </div>
+            <div class="hel-item">
+                <h4>🔄 HABIT</h4>
+                <p>Continuous Learning & Excellence</p>
+                <small>Kebiasaan baik dan pembelajaran berkelanjutan</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="gamification">
+            <h3>🏆 Maritime Intelligence Level</h3>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value" id="xp">0</div>
+                    <div>XP Points</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="badge">🔰</div>
+                    <div>Badge</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="level">Cadet</div>
+                    <div>Level</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="modules" class="container">
+        <h2>📚 Learning Modules</h2>
+        <div class="modules-grid">
+            
+            <!-- MODULE 1 -->
+            <div class="module-card">
+                <h4>Module 1: Introduction to Maritime 5.0</h4>
+                <p class="module-desc">Modul fundamental yang memperkenalkan konsep Maritime Intelligence System 5.0 sebagai evolusi industri maritim global. Memahami paradigm shift dari Maritime 1.0 hingga 5.0, perbedaan Industry 4.0 vs 5.0, dan filosofi human-centered technology dalam ekosistem maritim Indonesia.</p>
+                
+                <div class="module-content">
+                    <h5 style="color: var(--gold);">📚 Core Topics</h5>
+                    <ul>
+                        <li>Automated Container Terminals (ACT) & Equipment</li>
+                        <li>IoT Sensors for Real-Time Cargo Tracking</li>
+                        <li>AI-Powered Yard Management & Optimization</li>
+                        <li>Blockchain for Documentation & Supply Chain Security</li>
+                        <li>Digital Twin Technology for Port Simulation</li>
+                        <li>NLE (National Logistics Ecosystem) Integration</li>
+                        <li>Cybersecurity in Port Operations</li>
+                    </ul>
+                </div>
+
+                <div class="module-content">
+                    <h5 style="color: var(--gold);">✨ Learning Output</h5>
+                    <ul>
+                        <li>Kemampuan merancang arsitektur smart port system</li>
+                        <li>Pemahaman mendalam tentang automated logistics workflow</li>
+                        <li>Skills dalam evaluasi ROI smart port investment</li>
+                        <li>Case study analysis: Pelabuhan Tanjung Priok & Rotterdam Port</li>
+                    </ul>
+                </div>
+
+                <button onclick="startLearning('Module 2')">📘 Start Learning</button>
+            </div>
+
+            <!-- MODULE 3 -->
+            <div class="module-card">
+                <h4>Module 3: Autonomous Vessels</h4>
+                <p class="module-desc">Eksplorasi mendalam tentang kapal otonom dan sistem navigasi berbasis AI. Mempelajari teknologi sensor fusion, autonomous navigation algorithms, regulatory framework MASS (Maritime Autonomous Surface Ships), serta implikasi terhadap peran seafarer di masa depan.</p>
+                
+                <div class="module-content">
+                    <h5 style="color: var(--gold);">🎯 Learning Objectives</h5>
+                    <ul>
+                        <li>Memahami teknologi autonomous navigation systems dan sensor fusion</li>
+                        <li>Menguasai AI decision support untuk route optimization</li>
+                        <li>Menganalisis collision avoidance algorithms dan safety systems</li>
+                        <li>Memahami regulatory framework untuk autonomous ships (IMO MASS)</li>
+                        <li>Mengevaluasi future of seafarer roles dalam era autonomous vessels</li>
+                    </ul>
+                </div>
+
+                <div class="module-content">
+                    <h5>📚 Core Topics</h5>
+                    <ul>
+                        <li>Autonomous Navigation Systems & Sensor Fusion (Radar, Lidar, AIS, Camera)</li>
+                        <li>AI Decision Support for Route Planning & Fuel Optimization</li>
+                        <li>Collision Avoidance & Obstacle Detection Algorithms</li>
+                        <li>Remote Monitoring & Control from Shore-Based Centers</li>
+                        <li>MASS (Maritime Autonomous Surface Ships) Regulatory Framework</li>
+                        <li>Cybersecurity Considerations for Autonomous Vessels</li>
+                        <li>Human-Machine Interface for Semi-Autonomous Operations</li>
+                    </ul>
+                </div>
+
+                <div class="module-content">
+                    <h5>✨ Learning Output</h5>
+                    <ul>
+                        <li>Pemahaman komprehensif tentang autonomous vessel technology stack</li>
+                        <li>Kemampuan menganalisis safety & regulatory compliance</li>
+                        <li>Skills dalam evaluasi readiness untuk autonomous shipping adoption</li>
+                        <li>VR ship simulator experience (praktikum virtual)</li>
+                    </ul>
+                </div>
+
+                <button onclick="startLearning('Module 3')">📘 Start Learning</button>
+            </div>
+
+            <!-- MODULE 4 -->
+            <div class="module-card">
+                <h4>Module 4: AI & Machine Learning</h4>
+                <p class="module-desc">Modul teknis yang membekali maritime professionals dengan pemahaman AI dan Machine Learning untuk aplikasi maritim. Dari fundamentals hingga hands-on project: predictive maintenance, fuel optimization, weather prediction, dan computer vision untuk vessel inspection.</p>
+                
+                <div class="module-content">
+                    <h5>🎯 Learning Objectives</h5>
+                    <ul>
+                        <li>Memahami machine learning fundamentals untuk maritime applications</li>
+                        <li>Menguasai predictive maintenance using ML models</li>
+                        <li>Mengimplementasikan fuel consumption optimization algorithms</li>
+                        <li>Memahami AI untuk weather prediction dan ocean current analysis</li>
+                        <li>Menerapkan computer vision untuk vessel inspection</li>
+                        <li>Memahami AI ethics dan responsible AI principles</li>
+                    </ul>
+                </div>
+
+                <div class="module-content">
+                    <h5>📚 Core Topics</h5>
+                    <ul>
+                        <li>Machine Learning Fundamentals (Supervised, Unsupervised, Reinforcement Learning)</li>
+                        <li>Predictive Maintenance: Anomaly Detection & Failure Prediction</li>
+                        <li>Fuel Optimization Algorithms & Route Planning AI</li>
+                        <li>Weather Prediction & Ocean Current Analysis using ML</li>
+                        <li>Computer Vision for Automated Vessel Inspection & Damage Detection</li>
+                        <li>Natural Language Processing for Maritime Documentation</li>
+                        <li>AI Ethics, Bias Detection, & Responsible AI Practices</li>
+                        <li>Hands-On Project: Build Simple ML Model for Maritime Use Case</li>
+                    </ul>
+                </div>
+
+                <div class="module-content">
+                    <h5>✨ Learning Output</h5>
+                    <ul>
+                        <li>Data literacy dan kemampuan interpretasi ML model outputs</li>
+                        <li>Skills dalam evaluasi AI solutions untuk maritime problems</li>
+                        <li>Hands-on experience building predictive models (Python/No-Code tools)</li>
+                        <li>Understanding AI limitations dan human oversight requirements</li>
+                    </ul>
+                </div>
+
+                <button onclick="startLearning('Module 4')">📘 Start Learning</button>
+            </div>
+
+            <!-- MODULE 5 -->
+            <div class="module-card">
+                <h4>Module 5: Human-AI Collaboration</h4>
+                <p class="module-desc">Modul krusial yang mengeksplorasi filosofi dan praktik kolaborasi harmonis antara manusia dan AI. Mempelajari augmented intelligence, AI assistants untuk maritime operators, AR/VR training, wearable technology, dan change management dalam AI adoption.</p>
+                
+                <div class="module-content">
+                    <h5>🎯 Learning Objectives</h5>
+                    <ul>
+                        <li>Memahami perbedaan augmented intelligence vs artificial intelligence</li>
+                        <li>Menguasai human-in-the-loop systems design principles</li>
+                        <li>Mengimplementasikan AI assistants untuk maritime decision making</li>
+                        <li>Memahami AR/VR technology untuk maritime training</li>
+                        <li>Mengevaluasi wearable devices untuk crew safety & monitoring</li>
+                        <li>Mengelola change management dalam AI adoption</li>
+                    </ul>
+                </div>
+
+                <div class="module-content">
+                    <h5>📚 Core Topics</h5>
+                    <ul>
+                        <li>Augmented Intelligence: Enhancing Human Capabilities with AI</li>
+                        <li>Human-in-the-Loop (HITL) System Design & Decision Support</li>
+                        <li>AI Assistants for Maritime Operators (Voice, Chat, Visual Interfaces)</li>
+                        <li>AR (Augmented Reality) for Maintenance Guidance & Training</li>
+                        <li>VR (Virtual Reality) Simulators for Risk-Free Training</li>
+                        <li>Wearable Technology for Crew Health, Safety, & Fatigue Monitoring</li>
+                        <li>Voice-Controlled Ship Systems & Hands-Free Operations</li>
+                        <li>Change Management & Workforce Adaptation Strategies</li>
+                        <li>Future Skills for Maritime Workforce in AI Era</li>
+                    </ul>
+                </div>
+
+                <div class="module-content">
+                    <h5>✨ Learning Output</h5>
+                    <ul>
+                        <li>Mindset shift: dari AI replacement fears ke AI collaboration opportunities</li>
+                        <li>Skills dalam designing human-centric AI systems</li>
+                        <li>Kemampuan leading change management untuk digital transformation</li>
+                        <li>Interactive workshop & role-playing scenarios experience</li>
+                    </ul>
+                </div>
+
+                <button onclick="startLearning('Module 5')">📘 Start Learning</button>
+            </div>
+
+            <!-- MODULE 6 -->
+            <div class="module-card">
+                <h4>Module 6: Sustainable Maritime</h4>
+                <p class="module-desc">Modul komprehensif tentang keberlanjutan maritim dalam era climate crisis. Mempelajari IMO 2050 targets, alternative fuels, energy efficiency technologies, green port initiatives, ocean pollution monitoring, dan ESG (Environmental, Social, Governance) reporting.</p>
+                
+                <div class="module-content">
+                    <h5>🎯 Learning Objectives</h5>
+                    <ul>
+                        <li>Memahami IMO 2050 emission reduction targets dan pathway</li>
+                        <li>Mengevaluasi alternative fuels (LNG, Hydrogen, Ammonia, Electric)</li>
+                        <li>Menguasai energy efficiency technologies untuk ships & ports</li>
+                        <li>Mengimplementasikan green port initiatives di Indonesia</li>
+                        <li>Memahami AI untuk ocean pollution monitoring & sustainable fisheries</li>
+                        <li>Menerapkan carbon accounting dan ESG reporting standards</li>
+                    </ul>
+                </div>
+
+                <div class="module-content">
+                    <h5>📚 Core Topics</h5>
+                    <ul>
+                        <li>IMO 2050 Emission Reduction Targets & Decarbonization Pathway</li>
+                        <li>Alternative Fuels: LNG, Hydrogen, Ammonia, Methanol, Electric Propulsion</li>
+                        <li>Energy Efficiency Technologies (Hull Optimization, Wind Assist, Shore Power)</li>
+                        <li>Green Port Initiatives & Environmental Management in Indonesia</li>
+                        <li>Ocean Pollution Monitoring using AI & Satellite Imagery</li>
+                        <li>Sustainable Fisheries Management with Predictive Analytics</li>
+                        <li>Carbon Accounting in Shipping & Port Operations</li>
+                        <li>Circular Economy in Maritime Industry</li>
+                        <li>ESG (Environmental, Social, Governance) Reporting Standards</li>
+                        <li>Project: Design Green Maritime Solution for Indonesia</li>
+                    </ul>
+                </div>
+
+                <div class="module-content">
+                    <h5>✨ Learning Output</h5>
+                    <ul>
+                        <li>Pemahaman mendalam tentang sustainable maritime ecosystem</li>
+                        <li>Kemampuan merancang green ship & green port solutions</li>
+                        <li>Skills dalam carbon footprint calculation & ESG reporting</li>
+                        <li>Design project: Sustainable maritime innovation proposal</li>
+                    </ul>
+                </div>
+
+                <button onclick="startLearning('Module 6')">📘 Start Learning</button>
+            </div>
+
+        </div>
+
+        <div style="margin-top: 3rem; padding: 2rem; background: rgba(255, 215, 0, 0.1); border-radius: 15px; border: 2px solid var(--gold); text-align: center;">
+            <h3 style="color: var(--gold); margin-bottom: 1rem;">📘 Full Learning Materials</h3>
+            <p style="line-height: 1.8; margin-bottom: 1.5rem;">Materi pembelajaran lengkap untuk Module 1-6 tersedia dalam format Google Docs dengan konten mendalam, studi kasus, latihan, dan teaching notes untuk fasilitator.</p>
+            <button class="btn-primary" onclick="alert('Full learning materials coming soon via Google Drive integration!')">📚 Access Full Materials</button>
+        </div>
+    </section>
+
+    <section id="quiz" class="container">
+        <h2>🎯 Test Your Knowledge</h2>
+        <div class="quiz-container" id="quizBox">
+            <h3 id="question">Loading...</h3>
+            <div class="options">
+                <button class="option" id="opt1"></button>
+                <button class="option" id="opt2"></button>
+                <button class="option" id="opt3"></button>
+                <button class="option" id="opt4"></button>
+            </div>
+        </div>
+    </section>
+
+    <section id="references" class="container">
+        <h2>📖 Global References & Research</h2>
+        
+        <div style="margin-bottom: 3rem;">
+            <h3 style="color: var(--gold); margin-bottom: 1.5rem; font-size: 2rem;">🌍 International Maritime 5.0 Research</h3>
+            <div class="ref-grid">
+                <div class="ref-card">
+                    <h4>🎓 IEEE - Digital Twin Maritime Industry 5.0</h4>
+                    <p>Digital twin technology empowering smart maritime logistics management in Industry 5.0 context.</p>
+                    <a href="https://ieeexplore.ieee.org/document/10401169/" target="_blank">Read Research →</a>
+                </div>
+                <div class="ref-card">
+                    <h4>🚢 Smart Ship Technology Guide</h4>
+                    <p>Comprehensive guide on IoT, AI, and big data integration in maritime operations.</p>
+                    <a href="https://maridec.com/smart-ship-technology-transforming-maritime-operations-with-innovation/" target="_blank">View Resource →</a>
+                </div>
+                <div class="ref-card">
+                    <h4>🇳🇱 Netherlands Smart Shipping</h4>
+                    <p>Government policy on autonomous vessels and sustainable maritime innovation.</p>
+                    <a href="https://www.government.nl/topics/maritime-transport-and-seaports/smart-shipping-comprehensive-automation-in-the-maritime-sector" target="_blank">Explore →</a>
+                </div>
+                <div class="ref-card">
+                    <h4>⚓ Maritime Technology Revolution</h4>
+                    <p>Navigating shipping's future with AI, digital twins, IoT, and sustainable technologies.</p>
+                    <a href="https://sedna.com/resources/the-maritime-technology-revolution" target="_blank">Explore Trends →</a>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <h3 style="color: var(--gold); margin-bottom: 1.5rem; font-size: 2rem;">🇮🇩 Indonesian Maritime 5.0 Development</h3>
+            <div class="ref-grid">
+                <div class="ref-card">
+                    <h4>🏗️ Indonesia Smart Port Development</h4>
+                    <p>Pelindo's digitalization of 14 major ports expanding to 246 ports with NLE system.</p>
+                    <a href="https://www.trade.gov/market-intelligence/indonesia-infrastructure-smart-port-development" target="_blank">Read Report →</a>
+                </div>
+                <div class="ref-card">
+                    <h4>🌱 Indonesia Green Ports Initiative</h4>
+                    <p>Transform 149 of 348 ports into green and smart ports by 2024.</p>
+                    <a href="https://www.trade.gov/market-intelligence/indonesia-green-ports-initiative" target="_blank">View Initiative →</a>
+                </div>
+                <div class="ref-card">
+                    <h4>🔵 Pelindo Blue & Smart Port</h4>
+                    <p>IoT, AI, blockchain, digital twin, 5G automation for sustainability.</p>
+                    <a href="https://marinereport.com/exclusive/indonesias-ports-push-smart-and-blue-agenda" target="_blank">Marine Report →</a>
+                </div>
+                <div class="ref-card">
+                    <h4>🌏 Indonesia Maritime Week</h4>
+                    <p>National conference on smart shipping, digitalization, AI logistics, blockchain.</p>
+                    <a href="https://indonesiamaritimeweek.com/program-details/" target="_blank">Event Programs →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h4>🏛️ Government</h4>
+                <a href="#">Kementerian Perhubungan</a>
+                <a href="#">Kementerian Kelautan</a>
+                <a href="#">BRIN</a>
+            </div>
+            <div class="footer-section">
+                <h4>🎓 Campus</h4>
+                <a href="#">Politeknik Maritim</a>
+                <a href="#">Universitas Maritim</a>
+                <a href="#">Research Center</a>
+            </div>
+            <div class="footer-section">
+                <h4>🏭 Industry</h4>
+                <a href="#">Pelindo</a>
+                <a href="#">Shipping Companies</a>
+                <a href="#">Tech Partners</a>
+            </div>
+            <div class="footer-section">
+                <h4>👥 Community</h4>
+                <a href="#">Developer Community</a>
+                <a href="#">Maritime Forum</a>
+                <a href="#">Seafarer Network</a>
+            </div>
+        </div>
+        
+        <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.2);">
+            <p style="margin-bottom: 1rem; font-size: 1.1rem; color: var(--gold);">
+                <strong>Created & Designed By:</strong>
+            </p>
+            <p style="margin-bottom: 0.5rem; font-size: 1.2rem; font-weight: 600;">
+                Rafael Sukirno, CE.
+            </p>
+            <p style="margin-bottom: 1.5rem; opacity: 0.9;">
+                The Maritime Survival Teams (Design Creator)
+            </p>
+        </div>
+        
+        <p style="margin-top: 1rem; opacity: 0.8;">
+            © 2026 Maritime Intelligence System 5.0 (MIS 5.0) | Built for Indonesia's Maritime Future
+        </p>
+    </footer>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalDesc"></p>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "Apa singkatan yang benar untuk Maritime Intelligence System 5.0?",
+                options: ["MSI 5.0", "MIS 5.0", "MIT 5.0", "MAS 5.0"],
+                answer: 1
+            },
+            {
+                question: "Apa inti utama MIS 5.0?",
+                options: ["Otomatisasi penuh tanpa manusia", "Human-centered + AI Integration", "Digitalisasi kapal saja", "Robotisasi pelabuhan"],
+                answer: 1
+            },
+            {
+                question: "HEL dalam MIS 5.0 adalah singkatan dari...",
+                options: ["High Energy Learning", "Human Experience Logic", "Holistic Experience Learning", "Hybrid Education Lab"],
+                answer: 2
+            },
+            {
+                question: "4 Pilar HEL Framework yang BENAR adalah...",
+                options: ["HEAD-HAND-EXPERIENCE-HABIT", "HEAD-HAND-HEART-HABIT", "HEAD-HEART-HAND-HOPE", "KNOWLEDGE-SKILL-ATTITUDE-HABIT"],
+                answer: 1
+            },
+            {
+                question: "Komponen utama ekosistem MIS 5.0 adalah...",
+                options: ["Smart Port, Smart Ship, AI Ocean, Human Operator", "Robot, AI, Cloud, Blockchain", "Internet, Mobile, Desktop, Server", "Ship, Port, Sea, Sky"],
+                answer: 0
+            },
+            {
+                question: "Berapa jumlah pelabuhan di Indonesia yang menjadi target digitalisasi MIS 5.0?",
+                options: ["100 pelabuhan", "150 pelabuhan", "246 pelabuhan", "300 pelabuhan"],
+                answer: 2
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+        let xp = 0;
+
+        function loadQuiz() {
+            if (currentQ < quizData.length) {
+                const q = quizData[currentQ];
+                document.getElementById('question').textContent = q.question;
+                document.getElementById('opt1').textContent = q.options[0];
+                document.getElementById('opt2').textContent = q.options[1];
+                document.getElementById('opt3').textContent = q.options[2];
+                document.getElementById('opt4').textContent = q.options[3];
+
+                document.getElementById('opt1').onclick = () => checkAnswer(0);
+                document.getElementById('opt2').onclick = () => checkAnswer(1);
+                document.getElementById('opt3').onclick = () => checkAnswer(2);
+                document.getElementById('opt4').onclick = () => checkAnswer(3);
+            }
+        }
+
+        function checkAnswer(selected) {
+            if (selected === quizData[currentQ].answer) {
+                score++;
+                gainXP(100);
+            }
+            currentQ++;
+            if (currentQ < quizData.length) {
+                loadQuiz();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quizBox').innerHTML = `
+                <h2 style="color: var(--gold); margin-bottom: 1rem;">Quiz Selesai! 🎉</h2>
+                <p style="font-size: 1.5rem; margin: 1rem 0;">Skor Anda: <strong>${score}/${quizData.length}</strong></p>
+                <p style="margin: 1rem 0;">Level Maritime Intelligence Anda meningkat!</p>
+                <button class="btn-primary" onclick="resetQuiz()">Coba Lagi</button>
+            `;
+        }
+
+        function resetQuiz() {
+            currentQ = 0;
+            score = 0;
+            document.getElementById('quizBox').innerHTML = `
+                <h3 id="question">Loading...</h3>
+                <div class="options">
+                    <button class="option" id="opt1"></button>
+                    <button class="option" id="opt2"></button>
+                    <button class="option" id="opt3"></button>
+                    <button class="option" id="opt4"></button>
+                </div>
+            `;
+            loadQuiz();
+        }
+
+        function gainXP(value) {
+            xp += value;
+            document.getElementById('xp').textContent = xp;
+
+            if (xp >= 1000) {
+                document.getElementById('badge').textContent = '🥇';
+                document.getElementById('level').textContent = 'Maritime Architect';
+            } else if (xp >= 500) {
+                document.getElementById('badge').textContent = '🥈';
+                document.getElementById('level').textContent = 'Maritime Officer';
+            } else if (xp >= 200) {
+                document.getElementById('badge').textContent = '🏅';
+                document.getElementById('level').textContent = 'Maritime Explorer';
+            }
+        }
+
+        function openModal(title, desc) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalDesc').innerHTML = desc;
+            document.getElementById('modal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function startLearning(moduleTitle) {
+            alert(moduleTitle + ' - Full learning material akan tersedia segera via Google Docs integration. Saat ini Anda dapat explore overview modul di website ini.');
+            gainXP(50);
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        window.onload = function() {
+            loadQuiz();
+        }
+    </script>
+</body>
+</html>
